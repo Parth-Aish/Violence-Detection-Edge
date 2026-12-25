@@ -5,17 +5,28 @@
 **Real-time, privacy-preserving skeleton violence detection powered by YOLOv8n-Pose, 8-D Kalman Tracking, and ST-GCN across 512 MB Cloud &amp; Multi-Threaded Browser WebAssembly.**
 
 <p>
-  <a href="https://nextjs.org/"><img src="https://img.shields.io/badge/Next.js_16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 16" /></a>
-  <a href="https://onnxruntime.ai/"><img src="https://img.shields.io/badge/ONNX_Runtime-005CED?style=for-the-badge&logo=onnx&logoColor=white" alt="ONNX Runtime" /></a>
-  <a href="https://webassembly.org/"><img src="https://img.shields.io/badge/WebAssembly_SIMD-654FF0?style=for-the-badge&logo=webassembly&logoColor=white" alt="WebAssembly SIMD" /></a>
-  <a href="https://pytorch.org/"><img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch" /></a>
-  <a href="https://fastapi.tiangolo.com/"><img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" /></a>
-  <a href="https://opencv.org/"><img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white" alt="OpenCV" /></a>
+  <a href="https://github.com/Parth-Aish/Violence-Detection-Edge/actions/workflows/ci.yml"><img src="https://github.com/Parth-Aish/Violence-Detection-Edge/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://violence-detection-edge.onrender.com"><img src="https://img.shields.io/badge/Live_Demo-Render-22C55E?style=flat-square" alt="Live Demo" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="MIT License" /></a>
+  <a href="https://nextjs.org/"><img src="https://img.shields.io/badge/Next.js_16-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 16" /></a>
+  <a href="https://onnxruntime.ai/"><img src="https://img.shields.io/badge/ONNX_Runtime-005CED?style=flat-square&logo=onnx&logoColor=white" alt="ONNX Runtime" /></a>
+  <a href="https://fastapi.tiangolo.com/"><img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" /></a>
 </p>
 
 <h3>
-  📄 <a href="./paper/Edge_Vision_Paper.pdf">Read the Official IEEE Research Paper (PDF)</a>
+  🌐 <a href="https://violence-detection-edge.onrender.com">Launch Live Cloud &amp; WASM Demo</a> &nbsp;•&nbsp;
+  📄 <a href="./paper/Edge_Vision_Paper.pdf">Read the IEEE Research Paper (PDF)</a>
 </h3>
+
+<div align="left">
+
+| Method | Endpoint | Purpose | Security / Guardrails |
+| :---: | :--- | :--- | :--- |
+| `GET` | `/health` *(alias: `/api/health`)* | Readiness, model paths, ORT threads & thresholds | COOP/COEP headers for WASM `SharedArrayBuffer` |
+| `GET` | `/api/samples` | Lists built-in safe & violent demo clips | Safe allowlisted IDs |
+| `POST` | `/api/analyze_video` | Batch video inference (upload or sample) | Magic-byte checks, `MAX_UPLOAD_BYTES`, per-IP rate limiting, SQLite audit log |
+
+</div>
 
 <p>
   <code>Accuracy: 82.94%</code> &nbsp;•&nbsp;
